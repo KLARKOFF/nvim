@@ -63,6 +63,8 @@ vim.lsp.config('gopls', {
     gopls = {
       analyses = { unusedparams = false },
       staticcheck = true,
+
+      completeUnimported = true,
     },
   },
 })
