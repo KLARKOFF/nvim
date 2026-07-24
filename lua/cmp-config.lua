@@ -1,36 +1,4 @@
-local cmp = require('cmp')
-local luasnip = require('luasnip')
-local extras = require('luasnip.extras')
-
--------------------------
--- Настройка сниппетов --
--------------------------
-
-local s = luasnip.snippet
-local t = luasnip.text_node
-local i = luasnip.insert_node
-local rep = extras.rep
-
-luasnip.add_snippets('tex', {
-  s('beg', {
-    t('\\begin{'), i(1), t('}'),
-    t({ '', '\t' }), i(0),
-    t({ '', '\\end{' }), rep(1), t('}'),
-  }),
-})
-
-luasnip.add_snippets('tex', {
-  s('image', {
-    t('\\begin{figure}[h!]'),
-    t({ '', '\\includegraphics[width=\\textwidth]{' }), i(0), t('}'),
-    t({ '', '\\caption{}' }),
-    t({ '', '\\end{figure}' }),
-  }),
-})
-
--------------------
--- Настройка cmp --
--------------------
+local cmp = require("cmp")
 
 cmp.setup({
   snippet = {
@@ -39,37 +7,40 @@ cmp.setup({
     end,
   },
 
+  -- Внешний вид окна
   window = {
     completion = cmp.config.window.bordered({
-      border = 'none',
-      winhighlight = 'Normal:Pmenu,FloatBorder:PmenyBorder,CursorLine:PmenuSel,Search:None',
+      border = "none",
+      winhighlight = "Normal:Pmenu,FloatBorder:PmenuBorder,CursorLine:PmenuSel,Search:None",
       col_offset = 0,
       row_offset = 1,
     }),
-    documentation = cmp.config.window.bordered({ border = 'none' }),
+    documentation = cmp.config.window.bordered({ border = "none" }),
   },
 
+  -- Чуть чуть изменил маппинги под себя
   mapping = cmp.mapping.preset.insert({
-    ['<Tab>'] = cmp.mapping.confirm({ select = true }),
-    ['<C-Space>'] = cmp.mapping.complete(),
+    ["<Tab>"] = cmp.mapping.confirm({ select = true }),
+    ["<C-Space>"] = cmp.mapping.complete(),
   }),
 
-  view = { entries = 'custom' },
+  view = { entries = "custom" },
 
   sources = cmp.config.sources({
-    { name = 'nvim_lsp' },
-    { name = 'luasnip' },
+    { name = "nvim_lsp" },
+    { name = "luasnip" },
   }, {
-    { name = 'buffer' },
-    { name = 'path' },
+    { name = "buffer" },
+    { name = "path" },
   }),
 })
 
-cmp.setup.cmdline(':', {
+-- Настройки автодополнения для командной строки vim
+cmp.setup.cmdline(":", {
   mapping = cmp.mapping.preset.cmdline(),
   sources = cmp.config.sources({
-    { name = 'path' },
+    { name = "path" },
   }, {
-    { name = 'cmdline' },
+    { name = "cmdline" },
   }),
 })

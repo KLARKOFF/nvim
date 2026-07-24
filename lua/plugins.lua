@@ -29,5 +29,7 @@ require("nvim-highlight-colors").setup({
 require("treesitter")
 -- Настройка языковых серверов
 require("lsp-config")
--- Настройка автодополнений и сниппетов
+
+require("snippets")
+-- Настройка автодополнений
 require("cmp-config")

@@ -1,4 +1,5 @@
-require('mason').setup()
+
+require('mason').setup({})
 
 local servers = {
   'lua_ls',
@@ -21,9 +22,22 @@ vim.lsp.config('*', {
   capabilities = capabilities,
 })
 
-for _, server in ipairs(servers) do
-  vim.lsp.enable(server)
-end
+-- Lua
+vim.lsp.config("lua_ls", {
+  settings = {
+    Lua = {
+      diagnostics = {
+        globals = { "vim" },
+      },
+      workspace = {
+        -- Библиотеки самого Neovim
+        checkThirdParty = false,
+        library = { vim.env.VIMRUNTIME, },
+      },
+      telemetry = { enable = false },
+    },
+  },
+})
 
 -- Golang
 vim.lsp.config('gopls', {
@@ -34,3 +48,18 @@ vim.lsp.config('gopls', {
     },
   },
 })
+
+-- C and C++
+vim.lsp.config("clangd", {
+  cmd = {
+    "clangd",
+    "--background-index",
+    "--clang-tidy",
+    "--completion-style=detailed",
+    "--function-arg-placeholders=false",
+  },
+})
+
+for _, server in ipairs(servers) do
+  vim.lsp.enable(server)
+end

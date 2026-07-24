@@ -54,11 +54,3 @@ o.foldenable = true -- Включить фолдинг
 o.foldmethod = "manual" -- Фолдить вручную
 o.foldlevel = 99 -- Уровень вложености
 o.foldcolumn = "0" -- Показывать колонку индикаторов сворачивания
-
--- При копировании текст на мгновение мигает
-vim.api.nvim_create_autocmd("TextYankPost", {
-  desc = "Highlight when yanking text",
-  callback = function()
-    vim.hl.on_yank()
-  end,
-})
