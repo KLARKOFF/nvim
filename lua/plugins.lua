@@ -17,6 +17,7 @@ vim.pack.add({
   { src = "https://github.com/hrsh7th/cmp-path" },
   -- Сниппеты
   { src = "https://github.com/L3MON4D3/LuaSnip" },
+  { src = "https://github.com/rafamadriz/friendly-snippets" },
   { src = "https://github.com/saadparwaiz1/cmp_luasnip" },
   -- Крутой плагин для работы с LaTeX
   { src = "https://github.com/lervag/vimtex" },

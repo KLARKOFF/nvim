@@ -6,6 +6,9 @@ local t = luasnip.text_node
 local i = luasnip.insert_node
 local rep = extras.rep
 
+-- Сторонние сниппеты
+require("luasnip.loaders.from_vscode").lazy_load()
+
 luasnip.add_snippets('tex', {
   s('beg', {
     t('\\begin{'), i(1), t('}'),

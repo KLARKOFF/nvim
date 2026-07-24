@@ -22,6 +22,24 @@ vim.lsp.config('*', {
   capabilities = capabilities,
 })
 
+-- Внешний вид
+vim.diagnostic.config({
+  -- Отображать текст ошибки прямо в строке
+  virtual_text = {
+    severity = nil,
+    source = "if_many",
+    prefix = "$ ", -- иконка перед текстом
+    spacing = 4,   -- отступ
+  },
+  signs = true, -- иконки в колонке знаков
+  -- Подчеркивать ошибочный код
+  underline = true,
+  -- Сортировать сообщения по приоритету
+  severity_sort = true,
+  -- Отключать всплывающее окно при наведении
+  float = false,
+})
+
 -- Lua
 vim.lsp.config("lua_ls", {
   settings = {
