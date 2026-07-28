@@ -30,7 +30,7 @@ create_cmd("PackList", function()
     vim.notify("Couldn't find any installed plugins", vim.log.levels.WARN)
     return
   end
-  
+
   local plist = {}
   while true do
     local name, type_ = vim.uv.fs_scandir_next(handle)
@@ -49,10 +49,3 @@ end, {
   nargs = 0,
   desc = "List all installed plugins"
 })
-
--- Короткое открытие терминала
-create_cmd("ST", function()
-  vim.cmd("split")
-  vim.cmd("terminal")
-  vim.cmd("resize 12")
-end, {})

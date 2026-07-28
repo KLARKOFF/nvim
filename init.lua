@@ -17,19 +17,19 @@ require("options")
 -- Автособытия
 require("autocommands")
 
--- Команды
+-- Команды Neovim (например :ST) и Lua
 require("commands")
 
 -- Плагины. Настройки крупных плагинов находятся в их отдельных файлах.
 require("plugins")
 
--- Горячие клавиши. Настройки сниппетов находятся в snippets.lua
+-- Горячие клавиши. Настройки сниппетов находятся в snippets.lua.
 require("mappings")
 
 -- Внешний вид
 vim.cmd.colorscheme("carbonfox") -- Цветовая схема
 
-local background_style = "none"
+local background_style = ""
 local cursorline_style = "oled"
 local statusline_style = "transparent"
 
