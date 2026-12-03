@@ -49,3 +49,9 @@ end, {
   nargs = 0,
   desc = "List all installed plugins"
 })
+
+create_cmd("ST", function()
+  vim.cmd(":split")
+  vim.cmd(":terminal")
+  vim.cmd(":resize 12")
+end, {})
