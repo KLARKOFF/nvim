@@ -49,4 +49,12 @@ require("snippets")
 require("cmp-config")
 
 -- Проводник
-require("oil").setup()
+require("oil").setup({
+  columns = {
+    "icon",
+    "size",
+  },
+  view_options = {
+    show_hidden = true,
+  },
+})
