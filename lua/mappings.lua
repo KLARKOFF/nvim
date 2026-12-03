@@ -10,7 +10,9 @@ map("n", "<leader>s", ":update<CR> :source<CR>")
 map("n", "-", "<CMD>Oil<CR>", { desc = "Open parent directory" })
 
 -- Открыть окно диагностики из LSP
-map("n", "<leader>e", vim.diagnostic.open_float, { desc = "Show LSP diagnostic" })
+-- map("n", "<leader>e", vim.diagnostic.open_float, { desc = "Show LSP diagnostic" })
+
+map("n", "<leader>e", vim.lsp.buf.signature_help, { desc = "Signature Help" })
 
 -- Переключение между сплитами через Ctrl + стрелочки
 vim.keymap.set("n", "<C-Left>", "<C-w>h")
