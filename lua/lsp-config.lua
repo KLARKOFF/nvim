@@ -10,6 +10,7 @@ local servers = {
   'html',
   'cssls',
   'ts_ls',
+  'texlab',
 }
 
 require('mason-lspconfig').setup({
