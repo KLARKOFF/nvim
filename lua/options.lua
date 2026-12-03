@@ -2,6 +2,10 @@ local o = vim.opt
 
 o.clipboard = "unnamedplus" -- Использовать стандартный буфер обмена Ctrl+C/Ctrl+V
 
+if OS == "windows" then
+    o.shell = "pwsh.exe" -- Какой терминал использовать
+end
+
 -- Отступы при скролле
 o.scrolloff = 6 -- Число строк
 o.sidescrolloff = 8 -- Число столбцов

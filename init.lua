@@ -1,3 +1,22 @@
+-- В vscode есть классные плагины "VSCode Neovim" и "Error Lens".
+-- Эта настройка отключает предупреждения от второго, когда находишься в
+-- Insert mode. Очевидно работает только в vscode
+if vim.g.vscode then
+    local vscode = require("vscode")
+
+    vim.api.nvim_create_autocmd("InsertEnter", {
+        callback = function()
+            vscode.update_config("problems.visibility", false, "global")
+        end,
+    })
+
+    vim.api.nvim_create_autocmd("InsertLeave", {
+        callback = function()
+            vscode.update_config("problems.visibility", true, "global")
+        end,
+    })
+end
+
 require('vim._core.ui2').enable({
   enable = true,
   msg = {
@@ -25,6 +44,15 @@ require("plugins")
 
 -- Горячие клавиши. Настройки сниппетов находятся в snippets.lua.
 require("mappings")
+
+---------------------------
+--- ОСТАЛЬНЫЕ НАСТРОЙКИ ---
+---------------------------
+
+-- Операционная система
+-- Я использую Neovim на windows и на linux. Некоторые настройки нужны только на одной из машин.
+-- Значения: "windows" или "linux".
+OS = "windows"
 
 -- Внешний вид
 vim.cmd.colorscheme("carbonfox") -- Цветовая схема
