@@ -2,29 +2,31 @@
 -- Эта настройка отключает предупреждения от второго, когда находишься в
 -- Insert mode. Очевидно работает только в vscode
 if vim.g.vscode then
-    local vscode = require("vscode")
+  local vscode = require("vscode")
 
-    vim.api.nvim_create_autocmd("InsertEnter", {
-        callback = function()
-            vscode.update_config("problems.visibility", false, "global")
-        end,
-    })
+  vim.api.nvim_create_autocmd("InsertEnter", {
+    callback = function()
+      vscode.update_config("problems.visibility", false, "global")
+    end,
+  })
 
-    vim.api.nvim_create_autocmd("InsertLeave", {
-        callback = function()
-            vscode.update_config("problems.visibility", true, "global")
-        end,
-    })
+  vim.api.nvim_create_autocmd("InsertLeave", {
+    callback = function()
+      vscode.update_config("problems.visibility", true, "global")
+    end,
+  })
+else
+  -- ui2 это реворк "message+cmdline presentation layer (https://neovim.io/doc/user/lua/#ui2).
+  -- Короче более хорошая командная строка.
+  -- В плагине VSCode Neovim там своё окно, поэтому ui2 ломает его, а нам это не надо
+  require('vim._core.ui2').enable({
+    enable = true,
+    msg = {
+      targets = "cmd", -- 'cmd' или 'msg'
+      timeout = 3000,  -- Время отображения
+    },
+  })
 end
-
-require('vim._core.ui2').enable({
-  enable = true,
-  msg = {
-    targets = "cmd", -- 'cmd' или 'msg'
-    timeout = 3000,  -- Время отображения
-  },
-})
-
 vim.loader.enable()
 
 -- Глобальные переменные
