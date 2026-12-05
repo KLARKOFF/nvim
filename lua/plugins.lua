@@ -49,12 +49,14 @@ require("snippets")
 require("cmp-config")
 
 -- Проводник
-require("oil").setup({
-  columns = {
-    "icon",
-    "size",
-  },
-  view_options = {
+if vim.g.loaded_netrw == 1 then
+  require("oil").setup({
+    columns = {
+      "icon",
+      --"size",
+    },
+    view_options = {
     show_hidden = true,
-  },
-})
+    },
+  })
+end

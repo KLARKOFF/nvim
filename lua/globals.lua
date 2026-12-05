@@ -10,8 +10,10 @@ vim.cmd([[language en_US.UTF-8]]) -- Использовать английски
 ------------------------------------------------------
 
 -- Встроенный проводник
-vim.g.loaded_netrw = 1
-vim.g.loaded_netrwPlugin = 1
+if not vim.g.vscode then
+  --g.loaded_netrw = 1
+  --g.loaded_netrwPlugin = 1
+end
 
 -- Добавляет команду :TOhtml, которая преобразовывает код в html документ
 g.loaded_2html_plugin = 1
