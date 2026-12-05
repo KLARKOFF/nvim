@@ -16,8 +16,8 @@ if vim.g.vscode then
     end,
   })
 else
-  -- ui2 это реворк "message+cmdline presentation layer (https://neovim.io/doc/user/lua/#ui2).
-  -- Короче более хорошая командная строка.
+  -- ui2 это реворк "message+cmdline presentation layer" (https://neovim.io/doc/user/lua/#ui2).
+  -- Короче более хорошие командная строка и сообщения.
   -- В плагине VSCode Neovim там своё окно, поэтому ui2 ломает его, а нам это не надо
   require('vim._core.ui2').enable({
     enable = true,
@@ -47,20 +47,15 @@ require("plugins")
 -- Горячие клавиши. Настройки сниппетов находятся в snippets.lua.
 require("mappings")
 
----------------------------
---- ОСТАЛЬНЫЕ НАСТРОЙКИ ---
----------------------------
+-- Настройки внешнего вида
 
--- Операционная система
--- Я использую Neovim на windows и на linux. Некоторые настройки нужны только на одной из машин.
--- Значения: "windows" или "linux".
-OS = "windows"
-
--- Внешний вид
-vim.cmd.colorscheme("carbonfox") -- Цветовая схема
+-- Можно переключать по команде :SwitchColorscheme
+Light_colorscheme = "modus_operandi"
+Dark_colorscheme = "carbonfox"
+local default_colorscheme = Light_colorscheme
 
 local background_style = ""
-local cursorline_style = "oled"
+local cursorline_style = ""
 local statusline_style = "transparent"
 
 local styles = {
@@ -68,18 +63,25 @@ local styles = {
   transparent = { bg = "none", ctermbg = "none" },
 }
 
-if styles[background_style] then
-    vim.api.nvim_set_hl(0, "Normal", styles[background_style])
-    vim.api.nvim_set_hl(0, "NormalFloat", styles[background_style])
-    vim.api.nvim_set_hl(0, "NormalNC", styles[background_style])
-    vim.api.nvim_set_hl(0, "MsgArea", styles[background_style])
-end
+-- Перенёс в автособытие, чтобы при :SwitchColorscheme настройки оставались
+vim.api.nvim_create_autocmd("ColorScheme", {
+  callback = function()
+    if styles[background_style] then
+        vim.api.nvim_set_hl(0, "Normal", styles[background_style])
+        vim.api.nvim_set_hl(0, "NormalFloat", styles[background_style])
+        vim.api.nvim_set_hl(0, "NormalNC", styles[background_style])
+        vim.api.nvim_set_hl(0, "MsgArea", styles[background_style])
+    end
 
-if styles[cursorline_style] then
-    vim.api.nvim_set_hl(0, "CursorLine", styles[cursorline_style])
-end
+    if styles[cursorline_style] then
+        vim.api.nvim_set_hl(0, "CursorLine", styles[cursorline_style])
+    end
 
-if styles[statusline_style] then
-    vim.api.nvim_set_hl(0, "StatusLine", styles[statusline_style])
-    vim.api.nvim_set_hl(0, "StatusLineNC", styles[statusline_style])
-end
+    if styles[statusline_style] then
+        vim.api.nvim_set_hl(0, "StatusLine", styles[statusline_style])
+        vim.api.nvim_set_hl(0, "StatusLineNC", styles[statusline_style])
+    end
+  end
+})
+
+vim.cmd.colorscheme(default_colorscheme) -- Цветовая схема по умолчанию

@@ -1,14 +1,14 @@
 local map = vim.keymap.set
 
 -- Сохраняет и обновляет текущий файл. Удобно использовать для настройки neovim вместо :restart
-map("n", "<leader>s", ":update<CR> :source<CR>")
+map("n", "<leader>u", ":update<CR> :source<CR>")
 
--- Проводник
+-- Отрыть проводникроводник
 if vim.g.loaded_netrw == 1 then
-  -- Проводнит oil.nvim
+  -- oil.nvim
   map("n", "-", "<CMD>Oil<CR>", { desc = "Open Oil" })
 else
-  -- Встроенный проводник Netrw
+  -- Netrw
   map("n", "-", ":Ex<CR>", {desc = "Open Netrw"})
 end
 

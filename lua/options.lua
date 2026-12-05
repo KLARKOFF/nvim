@@ -2,8 +2,8 @@ local o = vim.opt
 
 o.clipboard = "unnamedplus" -- Использовать стандартный буфер обмена Ctrl+C/Ctrl+V
 
-if OS == "windows" then
-    o.shell = "pwsh.exe" -- Какой терминал использовать
+if _OS == "Windows_NT" then
+  o.shell = "pwsh.exe" -- Какой терминал использовать
 end
 
 -- Отступы при скролле

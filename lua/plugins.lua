@@ -5,8 +5,9 @@ vim.pack.add({
   -- Подсветка цветов (типо #fff, #ee00ee )
   "https://github.com/brenoprata10/nvim-highlight-colors",
 
-  -- Цветовая палитра
+  -- Цветовые палитры
   "https://github.com/EdenEast/nightfox.nvim",
+  "https://github.com/miikanissi/modus-themes.nvim",
 
   -- LSP
   { src = "https://github.com/neovim/nvim-lspconfig" },

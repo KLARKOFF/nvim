@@ -50,6 +50,16 @@ end, {
   desc = "List all installed plugins"
 })
 
+-- Переключить цветовую схему
+create_cmd("SwitchColorscheme", function()
+  if vim.g.colors_name == Dark_colorscheme then
+    vim.cmd.colorscheme(Light_colorscheme)
+  else
+    vim.cmd.colorscheme(Dark_colorscheme)
+  end
+end, {})
+
+-- Создать терминал снизу
 create_cmd("ST", function()
   vim.cmd(":split")
   vim.cmd(":terminal")
