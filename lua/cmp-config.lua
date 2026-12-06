@@ -32,7 +32,16 @@ cmp.setup({
       end
     end, { "i", "s" }),
 
-    --["<C-Space>"] = cmp.mapping.complete(),
+    -- Shift + Tab переключает на предыдущий плейсхолдер в сниппетах
+    ["<S-Tab>"] = cmp.mapping(function(fallback)
+      if luasnip.jumpable(-1) then
+        luasnip.jump(-1)
+      else
+        fallback()
+      end
+    end, { "i", "s" }),
+
+    ["<C-Space>"] = cmp.mapping.complete(),
   }),
 
   view = { entries = "custom" },
