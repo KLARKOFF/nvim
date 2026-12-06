@@ -1,9 +1,10 @@
 local cmp = require("cmp")
+local luasnip = require("luasnip")
 
 cmp.setup({
   snippet = {
     expand = function(args)
-     require('luasnip').lsp_expand(args.body)
+     luasnip.lsp_expand(args.body) -- сниппеты настраиваются в snippets.lua
     end,
   },
 
@@ -20,8 +21,18 @@ cmp.setup({
 
   -- Чуть чуть изменил маппинги под себя
   mapping = cmp.mapping.preset.insert({
-    ["<Tab>"] = cmp.mapping.confirm({ select = true }),
-    ["<C-Space>"] = cmp.mapping.complete(),
+    -- Tab либо выбирает подсказку, либо переключает плейсхолдер в сниппетах, либо fallback
+    ["<Tab>"] = cmp.mapping(function(fallback)
+      if cmp.visible() then
+        cmp.confirm({ select = true })
+      elseif luasnip.expand_or_locally_jumpable() then
+        luasnip.expand_or_jump()
+      else
+        fallback()
+      end
+    end, { "i", "s" }),
+
+    --["<C-Space>"] = cmp.mapping.complete(),
   }),
 
   view = { entries = "custom" },

@@ -3,7 +3,7 @@ local map = vim.keymap.set
 -- Сохраняет и обновляет текущий файл. Удобно использовать для настройки neovim вместо :restart
 map("n", "<leader>u", ":update<CR> :source<CR>")
 
--- Отрыть проводникроводник
+-- Отрыть проводник
 if vim.g.loaded_netrw == 1 then
   -- oil.nvim
   map("n", "-", "<CMD>Oil<CR>", { desc = "Open Oil" })
